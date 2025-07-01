@@ -3,6 +3,7 @@ import requests
 import os
 
 from core.utils.logger import logger
+from security import safe_requests
 
 async def google_search(query: str, num: int = 10) -> Annotated[str, "Performs a Google search and returns formatted results"]:
     """
@@ -31,7 +32,7 @@ async def google_search(query: str, num: int = 10) -> Annotated[str, "Performs a
             "num": min(num, 10)  # Ensure num doesn't exceed 10
         }
     
-        response = requests.get(base_url, params=params)
+        response = safe_requests.get(base_url, params=params)
         response.raise_for_status()  # Raises an HTTPError for bad responses
         results = response.json()
 
