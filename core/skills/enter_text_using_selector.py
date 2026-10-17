@@ -118,7 +118,7 @@ async def entertext(entry: Annotated[EnterTextEntry, "An object containing 'quer
     # Create and use the PlaywrightManager
     browser_manager = PlaywrightManager(browser_type='chromium', headless=False)
     page = await browser_manager.get_current_page()
-    if page is None: # type: ignore
+    if page is None:
         return "Error: No active page found. OpenURL command opens a new page."
 
     function_name = inspect.currentframe().f_code.co_name # type: ignore
@@ -128,9 +128,9 @@ async def entertext(entry: Annotated[EnterTextEntry, "An object containing 'quer
     await browser_manager.highlight_element(query_selector, True)
 
     dom_changes_detected=None
-    def detect_dom_changes(changes:str): # type: ignore
+    def detect_dom_changes(changes:str):
         nonlocal dom_changes_detected
-        dom_changes_detected = changes # type: ignore
+        dom_changes_detected = changes
 
     subscribe(detect_dom_changes)
 

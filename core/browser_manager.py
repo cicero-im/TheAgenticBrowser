@@ -36,7 +36,7 @@ class PlaywrightManager:
     """
     _homepage = "https://www.google.com"
     _instance = None
-    _playwright = None # type: ignore
+    _playwright = None
     _browser_context = None
     __async_initialize_done = False
     _take_screenshots = False
@@ -160,9 +160,9 @@ class PlaywrightManager:
             PlaywrightManager._browser_context = None
 
         # Stop the Playwright instance if it's initialized
-        if PlaywrightManager._playwright is not None: # type: ignore
+        if PlaywrightManager._playwright is not None:
             await PlaywrightManager._playwright.stop()
-            PlaywrightManager._playwright = None # type: ignore
+            PlaywrightManager._playwright = None
 
     
     async def navigate_to_url(self, url: str):
@@ -291,7 +291,7 @@ class PlaywrightManager:
             Page: The current page if any.
         """
         try:
-            browser: BrowserContext = await self.get_browser_context() # type: ignore
+            browser: BrowserContext = await self.get_browser_context()
             # Filter out closed pages
             pages: list[Page] = [page for page in browser.pages if not page.is_closed()]
             page: Page | None = pages[-1] if pages else None
@@ -299,12 +299,12 @@ class PlaywrightManager:
             if page is not None:
                 return page
             else:
-                page:Page = await browser.new_page() # type: ignore
+                page:Page = await browser.new_page()
                 return page
         except Exception:
                 logger.warn("Browser context was closed. Creating a new one.")
                 PlaywrightManager._browser_context = None
-                _browser:BrowserContext= await self.get_browser_context() # type: ignore
+                _browser:BrowserContext= await self.get_browser_context()
                 page: Page | None = await self.get_current_page()
                 return page
 
@@ -317,10 +317,10 @@ class PlaywrightManager:
                 keep_first_tab (bool, optional): Whether to keep the first tab open. Defaults to True.
             """
             browser_context = await self.get_browser_context()
-            pages: list[Page] = browser_context.pages #type: ignore
-            pages_to_close: list[Page] = pages[1:] if keep_first_tab else pages # type: ignore
-            for page in pages_to_close: # type: ignore
-                await page.close() # type: ignore
+            pages: list[Page] = browser_context.pages
+            pages_to_close: list[Page] = pages[1:] if keep_first_tab else pages
+            for page in pages_to_close:
+                await page.close()
 
 
     async def close_except_specified_tab(self, page_to_keep: Page):
@@ -331,9 +331,9 @@ class PlaywrightManager:
             page_to_keep (Page): The Playwright page object representing the tab that should remain open.
         """
         browser_context = await self.get_browser_context()
-        for page in browser_context.pages: # type: ignore
+        for page in browser_context.pages:
             if page != page_to_keep:  # Check if the current page is not the one to keep
-                await page.close() # type: ignore
+                await page.close()
 
 
     async def go_to_homepage(self):
@@ -343,14 +343,14 @@ class PlaywrightManager:
     async def set_navigation_handler(self):
         page:Page = await PlaywrightManager.get_current_page(self)
         page.on("domcontentloaded", self.ui_manager.handle_navigation) # type: ignore
-        page.on("domcontentloaded", handle_navigation_for_mutation_observer) # type: ignore
-        await page.expose_function("dom_mutation_change_detected", dom_mutation_change_detected) # type: ignore
+        page.on("domcontentloaded", handle_navigation_for_mutation_observer)
+        await page.expose_function("dom_mutation_change_detected", dom_mutation_change_detected)
 
     async def set_overlay_state_handler(self):
         logger.debug("Setting overlay state handler")
         context = await self.get_browser_context()
-        await context.expose_function('overlay_state_changed', self.overlay_state_handler) # type: ignore
-        await context.expose_function('show_steps_state_changed',self.show_steps_state_handler) # type: ignore
+        await context.expose_function('overlay_state_changed', self.overlay_state_handler)
+        await context.expose_function('show_steps_state_changed',self.show_steps_state_handler)
 
     async def overlay_state_handler(self, is_collapsed: bool):
         page = await self.get_current_page()
@@ -364,7 +364,7 @@ class PlaywrightManager:
 
     async def set_user_response_handler(self):
         context = await self.get_browser_context()
-        await context.expose_function('user_response', self.receive_user_response) # type: ignore
+        await context.expose_function('user_response', self.receive_user_response)
 
 
     async def notify_user(self, message: str, message_type: MessageType = MessageType.STEP):

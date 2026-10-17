@@ -2,11 +2,11 @@ import asyncio
 import inspect
 from typing import Annotated
 
-from playwright.async_api import Page  # type: ignore
+from playwright.async_api import Page
 
 from core.browser_manager import PlaywrightManager
-from core.utils.dom_mutation_observer import subscribe  # type: ignore
-from core.utils.dom_mutation_observer import unsubscribe  # type: ignore
+from core.utils.dom_mutation_observer import subscribe
+from core.utils.dom_mutation_observer import unsubscribe
 from core.utils.logger import logger
 from core.utils.ui_messagetype import MessageType
 
@@ -34,16 +34,16 @@ async def press_key_combination(key_combination: Annotated[str, "The key to pres
     browser_manager = PlaywrightManager()
     page = await browser_manager.get_current_page()
 
-    if page is None: # type: ignore
+    if page is None:
         raise ValueError('No active page found. OpenURL command opens a new page.')
 
     # Split the key combination if it's a combination of keys
     keys = key_combination.split('+')
 
     dom_changes_detected=None
-    def detect_dom_changes(changes:str): # type: ignore
+    def detect_dom_changes(changes:str):
         nonlocal dom_changes_detected
-        dom_changes_detected = changes # type: ignore
+        dom_changes_detected = changes
 
     subscribe(detect_dom_changes)
     # If it's a combination, hold down the modifier keys
