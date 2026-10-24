@@ -2,7 +2,7 @@ import asyncio
 from asyncio import Future
 
 
-def async_input(prompt: str) -> Future: # type: ignore
+def async_input(prompt: str) -> Future:
     """
     Display a prompt to the user and wait for input in an asynchronous manner.
 

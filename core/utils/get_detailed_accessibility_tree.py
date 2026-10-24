@@ -471,7 +471,7 @@ async def get_dom_with_accessibility_info() -> Annotated[dict[str, Any] | None, 
     # Create and use the PlaywrightManager
     browser_manager = PlaywrightManager(browser_type='chromium', headless=False)
     page = await browser_manager.get_current_page()
-    if page is None: # type: ignore
+    if page is None:
         raise ValueError('No active page found')
 
     return await do_get_accessibility_info(page)

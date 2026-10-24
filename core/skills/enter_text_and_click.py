@@ -40,7 +40,7 @@ async def enter_text_and_click(
     # Initialize PlaywrightManager and get the active browser page
     browser_manager = PlaywrightManager(browser_type='chromium', headless=False)
     page = await browser_manager.get_current_page()
-    if page is None: # type: ignore
+    if page is None:
         logger.error("No active page found")
         raise ValueError('No active page found. OpenURL command opens a new page.')
 

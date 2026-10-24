@@ -637,7 +637,7 @@ class Orchestrator:
 
         if self.input_mode == "GUI_ONLY":
             browser_context = await self.browser_manager.get_browser_context()
-            await browser_context.expose_function('process_task', self.receive_command) # type: ignore
+            await browser_context.expose_function('process_task', self.receive_command)
 
 
         await self.wait_for_exit()

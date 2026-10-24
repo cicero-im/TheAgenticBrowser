@@ -30,7 +30,7 @@ async def geturl() -> Annotated[str, "Returns the full URL of the current active
             current_url = page.url
             if len(current_url) >250:
                 current_url = current_url[:250] + "..."
-            return f"Current Page: {current_url}, Title: {title}" # type: ignore
+            return f"Current Page: {current_url}, Title: {title}"
         except:  # noqa: E722
             current_url = page.url
             return f"Current Page: {current_url}"

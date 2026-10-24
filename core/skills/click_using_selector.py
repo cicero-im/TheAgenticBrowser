@@ -8,8 +8,8 @@ from playwright.async_api import Page
 
 from core.browser_manager import PlaywrightManager
 from core.utils.dom_helper import get_element_outer_html
-from core.utils.dom_mutation_observer import subscribe  # type: ignore
-from core.utils.dom_mutation_observer import unsubscribe  # type: ignore
+from core.utils.dom_mutation_observer import subscribe
+from core.utils.dom_mutation_observer import unsubscribe
 from core.utils.logger import logger
 from core.utils.ui_messagetype import MessageType
 
@@ -33,7 +33,7 @@ async def click(selector: Annotated[str, "The properly formed query selector str
     browser_manager = PlaywrightManager(browser_type='chromium', headless=False)
     page = await browser_manager.get_current_page()
 
-    if page is None: # type: ignore
+    if page is None:
         raise ValueError('No active page found. OpenURL command opens a new page.')
 
     function_name = inspect.currentframe().f_code.co_name # type: ignore
@@ -43,9 +43,9 @@ async def click(selector: Annotated[str, "The properly formed query selector str
     await browser_manager.highlight_element(selector, True)
 
     dom_changes_detected=None
-    def detect_dom_changes(changes:str): # type: ignore
+    def detect_dom_changes(changes:str):
         nonlocal dom_changes_detected
-        dom_changes_detected = changes # type: ignore
+        dom_changes_detected = changes
 
     subscribe(detect_dom_changes)
     result = await do_click(page, selector, wait_before_execution)
@@ -122,7 +122,7 @@ async def do_click(page: Page, selector: str, wait_before_execution: float) -> d
         #Playwright click seems to fail more often than not, disabling it for now and just going with JS click
         #await perform_playwright_click(element, selector)
         msg = await perform_javascript_click(page, selector)
-        return {"summary_message": msg, "detailed_message": f"{msg} The clicked element's outer HTML is: {element_outer_html}."} # type: ignore
+        return {"summary_message": msg, "detailed_message": f"{msg} The clicked element's outer HTML is: {element_outer_html}."}
     except Exception as e:
         logger.error(f"Unable to click element with selector: \"{selector}\". Error: {e}")
         traceback.print_exc()
